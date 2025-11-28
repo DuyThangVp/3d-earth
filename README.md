@@ -1,14 +1,14 @@
 # 3d-earth
-本项目使用 [three-ts-webpack](https://github.com/GhostCatcg/three-ts-webpack) 构建
+This project is built using [three-ts-webpack](https://github.com/GhostCatcg/three-ts-webpack)
 
 [Live Demo](https://gcat.cc/demo/earth)
 
 ![alt](./3d-earth.png)
 ## Todolist
-1. - [x] 加载效果[loading...]
-2. - [x] 地球、以及星空背景🌏
-3. - [x] 辉光以及大气层✨
-4. - [x] 地球标点以及城市标签🇨🇳
-5. - [x] 卫星环绕旋转🛰
-6. - [x] 国家/城市之前的飞线🪐
-7. - [ ] 飞机沿飞线飞行🛫
+1. - [x] Loading effect [loading...]
+2. - [x] Earth and starfield background 🌏
+3. - [x] Glow and atmosphere ✨
+4. - [x] Earth markers and city labels 🇨🇳
+5. - [x] Satellite orbital rotation 🛰
+6. - [x] Flight lines between countries/cities 🪐
+7. - [ ] Aircraft flying along flight lines 🛫

@@ -32,7 +32,7 @@ export default class World {
 
   constructor(option: IWord) {
     /**
-     * 加载资源
+     * Load resources
      */
     this.option = option
 
@@ -57,14 +57,14 @@ export default class World {
 
     this.resources = new Resources(async () => {
       await this.createEarth()
-      // 开始渲染
+      // Start rendering
       this.render()
     })
   }
 
   async createEarth() {
 
-    // 资源加载完成，开始制作地球，注释在new Earth()类型里面
+    // Resources loaded, start creating Earth (see comments in new Earth() type)
     this.earth = new Earth({
       data: Data,
       dom: this.option.dom,
@@ -83,14 +83,14 @@ export default class World {
       punctuation: {
         circleColor: 0x3892ff,
         lightColumn: {
-          startColor: 0xe4007f, // 起点颜色
-          endColor: 0xffffff, // 终点颜色
+          startColor: 0xe4007f, // Start point color
+          endColor: 0xffffff, // End point color
         },
       },
       flyLine: {
-        color: 0xf3ae76, // 飞线的颜色
-        flyLineColor: 0xff7714, // 飞行线的颜色
-        speed: 0.004, // 拖尾飞线的速度
+        color: 0xf3ae76, // Flight line color
+        flyLineColor: 0xff7714, // Flying line color
+        speed: 0.004, // Trailing flight line speed
       }
     })
 
@@ -98,14 +98,14 @@ export default class World {
 
     await this.earth.init()
 
-    // 隐藏dom
+    // Hide loading DOM
     const loading = document.querySelector('#loading')
     loading.classList.add('out')
 
   }
 
   /**
-   * 渲染函数
+   * Render function
    */
   public render() {
     requestAnimationFrame(this.render.bind(this))

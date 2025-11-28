@@ -1,67 +1,67 @@
 const path = require('path')
-// 引入html插件
+// Import HTML plugin
 const HTMLWebpackPlugin = require('html-webpack-plugin')
-// 把整个目录copy过去
+// Copy entire directory
 const CopyWebpackPlugin = require('copy-webpack-plugin')
-// 引入clean插件
+// Import clean plugin
 const { CleanWebpackPlugin } = require('clean-webpack-plugin')
 
 const ESLintPlugin = require('eslint-webpack-plugin')
 
-// webpack中的所有的配置信息都应该写在module.exports中
+// All configuration information in webpack should be written in module.exports
 module.exports = {
   devServer: {
     port: '8088'
   },
-  // 指定入口文件
+  // Specify entry file
   entry: './src/ts/index.ts',
-  // 指定打包文件所在目录
+  // Specify output directory
   output: {
-    // 指定打包文件的目录
+    // Specify output directory
     path: path.resolve(__dirname, 'dist'),
-    // 打包后文件的文件
+    // Output filename
     filename: 'bundle.js',
     libraryTarget: 'umd',
-    // 告诉webpack不使用箭头
-    // 默认打包后是一个立即执行的箭头函数，在IE 11中也是无法执行的！
-    // 加上下面的配置，可以在webpack打包时，最外层不再是箭头函数
-    // webpack新版本已经不想兼容IE了！233
+    // Tell webpack not to use arrow functions
+    // By default, the output is an immediately executed arrow function, which cannot be executed in IE 11!
+    // With the following configuration, the outermost layer is no longer an arrow function when webpack bundles
+    // Webpack new version no longer wants to be compatible with IE! 233
     environment: {
       arrowFunction: false,
     },
   },
-  // 指定webpack打包时要使用模块
+  // Specify modules to use when webpack bundles
   module: {
-    // 指定要加载的规则
+    // Specify rules to load
     rules: [
       {
-        // test指定的是规则生效的文件
+        // test specifies files where the rule applies
         test: /\.ts$/,
-        // 要使用的loader
-        // Webpack在加载时是"从后向前"加载！
+        // Loader to use
+        // Webpack loads "from back to front"!
         use: [
-          // 配置babel
+          // Configure babel
           {
-            // 指定加载器
+            // Specify loader
             loader: 'babel-loader',
-            // 设置babel
+            // Set babel
             options: {
-              // 设置预定义的环境
+              // Set predefined environment
               presets: [
                 [
-                  // 指定环境的插件
+                  // Specify environment plugin
                   '@babel/preset-env',
-                  // 配置信息
+                  // Configuration information
                   {
-                    // 要兼容的目标浏览器
+                    // Target browsers to be compatible with
                     targets: {
                       chrome: '58',
                       ie: '11',
                     },
-                    // 指定corejs的版本
-                    // package.json中的版本为3.8.1
+                    // Specify corejs version
+                    // Version in package.json is 3.8.1
                     corejs: '3',
-                    // 使用corejs的方式，"usage" 表示按需加载
+                    // How to use corejs, "usage" means load on demand
                     useBuiltIns: 'usage',
                   },
                 ],
@@ -70,7 +70,7 @@ module.exports = {
           },
           'ts-loader',
         ],
-        // 要排除的文件
+        // Files to exclude
         exclude: /node-modules/,
       },
       {
@@ -85,27 +85,27 @@ module.exports = {
     ],
   },
 
-  // 配置Webpack插件
+  // Configure Webpack plugins
   plugins: [
     // new CleanWebpackPlugin(),
     new HTMLWebpackPlugin({
       template: './src/index.html',
     }),
-    // 把整个目录copy过去
+    // Copy entire directory
     new CopyWebpackPlugin({
       patterns: [{ from: path.resolve(__dirname, './static') }],
     }),
 
     new ESLintPlugin({
-      context: './src', // 检查目录
-      extensions: ['js', 'jsx', 'ts', 'tsx'], // 文件扩展
+      context: './src', // Check directory
+      extensions: ['js', 'jsx', 'ts', 'tsx'], // File extensions
     }),
   ],
-  // 用来设置引用模块
+  // Used to set module resolution
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
   },
-  // 包太大会提示你
+  // Will warn you if bundle is too large
   performance: {
     hints: false,
   },

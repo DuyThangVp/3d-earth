@@ -1,6 +1,6 @@
 /**
- * 创建 threejs 四大天王
- * 场景、相机、渲染器、控制器
+ * Create Three.js core components
+ * Scene, Camera, Renderer, Controls
  */
 
 import * as THREE from 'three';
@@ -22,7 +22,7 @@ export class Basic {
   }
 
   /**
-   * 初始化场景
+   * Initialize scene
    */
   initScenes() {
     this.scene = new THREE.Scene();
@@ -42,20 +42,20 @@ export class Basic {
 
 
     this.renderer = new THREE.WebGLRenderer({
-      alpha: true, // 透明
-      antialias: true, // 抗锯齿
+      alpha: true, // Transparent background
+      antialias: true, // Anti-aliasing
     });
-    this.renderer.setPixelRatio(window.devicePixelRatio); // 设置屏幕像素比
-    this.renderer.setSize(viewportWidth, viewportHeight); // 设置渲染器宽高为2/3屏
-    this.renderer.setViewport(0, 0, viewportWidth, viewportHeight); // 设置视口为2/3屏
-    this.dom.appendChild(this.renderer.domElement); // 添加到dom中
+    this.renderer.setPixelRatio(window.devicePixelRatio); // Set screen pixel ratio
+    this.renderer.setSize(viewportWidth, viewportHeight); // Set renderer size to 2/3 of screen
+    this.renderer.setViewport(0, 0, viewportWidth, viewportHeight); // Set viewport to 2/3 of screen
+    this.dom.appendChild(this.renderer.domElement); // Append to DOM
   }
 
   /**
-   * 设置控制器
+   * Setup controls
    */
   setControls() {
-    // 鼠标控制      相机，渲染dom
+    // Mouse controls for camera and renderer DOM
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     
     // Enable user interactions for Earth background
@@ -63,14 +63,13 @@ export class Basic {
     this.controls.enableRotate = true;
     this.controls.enablePan = false; // Keep pan disabled to prevent Earth from moving off screen
     
-    // 使动画循环使用时阻尼或自转 意思是否有惯性
+    // Enable damping for smooth animation with inertia
     this.controls.enableDamping = true;
-    // 动态阻尼系数 就是鼠标拖拽旋转灵敏度
+    // Damping factor controls mouse drag rotation sensitivity
     this.controls.dampingFactor = 0.05;
-    // 是否可以缩放
-    // 设置相机距离原点的最近距离
+    // Set minimum camera distance from origin
     this.controls.minDistance = 100;
-    // 设置相机距离原点的最远距离
+    // Set maximum camera distance from origin
     this.controls.maxDistance = 300;
   }
 }
