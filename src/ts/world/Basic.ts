@@ -38,7 +38,7 @@ export class Basic {
       100000
     );
     // Adjust camera position to center Earth on left side
-    this.camera.position.set(-50, 30, -250)
+    this.camera.position.set(-50, 30, -200)
 
 
     this.renderer = new THREE.WebGLRenderer({
