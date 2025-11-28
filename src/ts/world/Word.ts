@@ -45,8 +45,13 @@ export default class World {
     this.sizes = new Sizes({ dom: option.dom })
 
     this.sizes.$on('resize', () => {
-      this.renderer.setSize(Number(this.sizes.viewport.width), Number(this.sizes.viewport.height))
-      this.camera.aspect = Number(this.sizes.viewport.width) / Number(this.sizes.viewport.height)
+      // Calculate viewport for 2/3 of screen (Earth takes 2/3, login form takes 1/3)
+      const viewportWidth = Number(this.sizes.viewport.width) * 2 / 3
+      const viewportHeight = Number(this.sizes.viewport.height)
+      
+      this.renderer.setSize(viewportWidth, viewportHeight)
+      this.renderer.setViewport(0, 0, viewportWidth, viewportHeight)
+      this.camera.aspect = viewportWidth / viewportHeight
       this.camera.updateProjectionMatrix()
     })
 
